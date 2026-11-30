@@ -24,7 +24,7 @@ namespace osu.Game.Screens.Select
         public const float DIFFICULTY_SIZE = 9.8f;
         public const float RANKING_SIZE = 18;
         public const float DROPDOWN_SIZE = 22;
-        public const float SEARCH_SIZE = 19;
+        public const float SEARCH_SIZE = 20.5f;
 
         // oily (ilo, 2026-11-30): measured from stable's default skin at 2560x1440.
         public const float TAB_SIZE = 15.5f;

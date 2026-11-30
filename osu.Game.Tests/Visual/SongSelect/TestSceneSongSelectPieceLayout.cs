@@ -343,6 +343,8 @@ namespace osu.Game.Tests.Visual.SongSelect
             AddStep("type a search", () => ((osu.Framework.Graphics.UserInterface.IHasCurrentValue<string>)SongSelect.ChildrenOfType<FilterControl>().Single().SearchBox).Current.Value = "hello");
             AddUntilStep("shows the search", () => SongSelect.ChildrenOfType<FilterControl>().Single().StableControls.ChildrenOfType<OsuSpriteText>()
                                                               .Any(t => t.Text.ToString() == "hello"));
+            AddUntilStep("shows stable's matches line", () => SongSelect.ChildrenOfType<FilterControl>().Single().StableControls.ChildrenOfType<OsuSpriteText>()
+                                                                     .Any(t => t.Text.ToString().EndsWith("matches found!", System.StringComparison.Ordinal) && t.Alpha > 0));
 
             AddStep("lazer menu ui", () => Config.SetValue(OsuSetting.OilyMenuUi, OilyMenuUi.Lazer));
             AddUntilStep("filter in lazer look", () => !SongSelect.ChildrenOfType<FilterControl>().Single().StableLook);

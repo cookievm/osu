@@ -280,30 +280,66 @@ namespace osu.Game.Screens.Select
             StableControls.Children = new Drawable[]
             {
                 // (ilo, 2026-11-30) Stable's dark panel under the blue line, behind the search text (measured from stable's default skin).
+                // (ilo, 2026-11-30) Stable's see-through dark box behind the search text, measured from stable's default skin with text typed:
+                // it fades in on the left and at the bottom, is a bit darker just under the blue line, and grows down when a "matches found" line shows.
                 stableSearchBackground = new Container
                 {
                     Anchor = Anchor.TopRight,
                     Origin = Anchor.TopRight,
-                    Y = 81.1f,
-                    Size = new Vector2(494.4f, 28.2f),
-                    Alpha = 0.57f,
+                    Y = 81.6f,
+                    Width = 370.1f,
+                    Height = search_box_height,
+                    Alpha = search_box_alpha,
+                    Colour = Color4.Black,
                     Children = new Drawable[]
                     {
-                        // Its left edge fades in, like stable's.
-                        new Box
-                        {
-                            RelativeSizeAxes = Axes.Y,
-                            Width = 6.4f,
-                            Colour = ColourInfo.GradientHorizontal(Color4.Black.Opacity(0), Color4.Black),
-                        },
-                        new Box
+                        new Container
                         {
                             RelativeSizeAxes = Axes.Both,
-                            X = 6.4f,
-                            Width = 1,
-                            Colour = Color4.Black,
+                            Padding = new MarginPadding { Bottom = search_box_fade_bottom },
+                            Children = new Drawable[]
+                            {
+                                new Box
+                                {
+                                    RelativeSizeAxes = Axes.Y,
+                                    Width = search_box_fade_left,
+                                    Colour = ColourInfo.GradientHorizontal(Color4.White.Opacity(0), Color4.White),
+                                },
+                                new Container
+                                {
+                                    RelativeSizeAxes = Axes.Both,
+                                    Padding = new MarginPadding { Left = search_box_fade_left },
+                                    Children = new Drawable[]
+                                    {
+                                        new Box { RelativeSizeAxes = Axes.Both },
+                                        // Darker just under the blue line.
+                                        new Box
+                                        {
+                                            RelativeSizeAxes = Axes.X,
+                                            Height = 4.3f,
+                                            Colour = ColourInfo.GradientVertical(Color4.White.Opacity(0.8f), Color4.White.Opacity(0)),
+                                        },
+                                    },
+                                },
+                            },
+                        },
+                        new Box
+                        {
+                            Anchor = Anchor.BottomLeft,
+                            Origin = Anchor.BottomLeft,
+                            RelativeSizeAxes = Axes.X,
+                            Height = search_box_fade_bottom,
+                            Colour = ColourInfo.GradientVertical(Color4.White, Color4.White.Opacity(0)),
                         },
                     },
+                },
+                stableMatchesText = new StableBaselineText
+                {
+                    Anchor = Anchor.TopRight,
+                    X = -348.6f,
+                    Baseline = 119.5f,
+                    Font = StableFont.Get(StableFont.SEARCH_SIZE * 0.92f, bold: true),
+                    Alpha = 0,
                 },
                 stableSearchLabel = new FillFlowContainer
                 {
@@ -312,7 +348,7 @@ namespace osu.Game.Screens.Select
                     Position = new Vector2(-348, StableFont.SEARCH_BASELINE - StableFont.SEARCH_SIZE * 0.78f),
                     AutoSizeAxes = Axes.Both,
                     Direction = FillDirection.Horizontal,
-                    Spacing = new Vector2(6, 0),
+                    Spacing = new Vector2(9, 0),
                     Children = new Drawable[]
                     {
                         stableSearchWord = new OsuSpriteText
@@ -426,6 +462,39 @@ namespace osu.Game.Screens.Select
         private Container stableSkinButtons = null!;
         private Container stableDefaultParts = null!;
         private Container stableSearchBackground = null!;
+        private StableBaselineText stableMatchesText = null!;
+
+        private const float search_box_alpha = 0.38f;
+        private const float search_box_fade_left = 7.5f;
+        private const float search_box_fade_bottom = 5.9f;
+        private const float search_box_height = 33;
+        private const float search_box_height_with_matches = 52.8f;
+
+        private int? stableMatchCount;
+
+        /// <summary>
+        /// oily: how many beatmaps the search found, for stable's "N matches found!" line.
+        /// </summary>
+        public int? StableMatchCount
+        {
+            set
+            {
+                stableMatchCount = value;
+                updateStableMatches();
+            }
+        }
+
+        private void updateStableMatches()
+        {
+            if (!IsLoaded)
+                return;
+
+            bool searching = !string.IsNullOrEmpty(searchTextBox.Current.Value) && stableMatchCount != null && !stableSkinPanel.Value;
+
+            stableMatchesText.Text = stableMatchCount == 0 ? "No matches found!" : $"{stableMatchCount} matches found!";
+            stableMatchesText.Alpha = searching ? 1 : 0;
+            stableSearchBackground.Height = searching ? search_box_height_with_matches : search_box_height;
+        }
         private StableGroupTabs stableGroupTabs = null!;
 
         [Resolved(CanBeNull = true)]
@@ -454,7 +523,8 @@ namespace osu.Game.Screens.Select
             stableSearchLabel.X = panel ? -277 : -348;
             stableSkinButtons.Alpha = panel ? 1 : 0;
             stableDefaultParts.Alpha = panel ? 0 : 1;
-            stableSearchBackground.Alpha = panel ? 0 : 0.57f;
+            updateStableMatches();
+            stableSearchBackground.Alpha = panel ? 0 : search_box_alpha;
         }
         private StableDropdown<GroupModeDropdownItem> stableGroupDropdown = null!;
         private StableDropdown<SortMode> stableSortDropdown = null!;
@@ -470,7 +540,11 @@ namespace osu.Game.Screens.Select
             stableSkinPanel.BindValueChanged(p => updateStableSkinPanel(p.NewValue), true);
 
             // oily: stable's search text follows what's typed.
-            searchTextBox.Current.BindValueChanged(t => updateStableSearchText(t.NewValue), true);
+            searchTextBox.Current.BindValueChanged(t =>
+            {
+                updateStableSearchText(t.NewValue);
+                updateStableMatches();
+            }, true);
             updateLook();
 
             difficultyRangeSlider.LowerBound = config.GetBindable<double>(OsuSetting.DisplayStarsMinimum);
