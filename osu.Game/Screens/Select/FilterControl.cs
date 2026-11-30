@@ -323,6 +323,20 @@ namespace osu.Game.Screens.Select
                                 },
                             },
                         },
+                        // The bottom left corner fades both ways.
+                        new Box
+                        {
+                            Anchor = Anchor.BottomLeft,
+                            Origin = Anchor.BottomLeft,
+                            Size = new Vector2(search_box_fade_left, search_box_fade_bottom),
+                            Colour = new ColourInfo
+                            {
+                                TopLeft = Color4.White.Opacity(0),
+                                TopRight = Color4.White,
+                                BottomLeft = Color4.White.Opacity(0),
+                                BottomRight = Color4.White.Opacity(0),
+                            },
+                        },
                         // The bottom fade starts after the left fade, so it doesn't poke out at the bottom left corner.
                         new Container
                         {
