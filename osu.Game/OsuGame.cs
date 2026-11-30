@@ -415,6 +415,9 @@ namespace osu.Game
         {
             sentryLogger.AttachUser(API.LocalUser);
 
+            // oily (ilo, 2026-11-30): osu!stable's default skin, read from the stable install, for the Stable "Menu UI".
+            Dependencies.Cache(new StableDefaultSkinTextures(Host.Renderer, Host, () => GetStorageForStableInstall()?.GetFullPath(string.Empty)));
+
             if (SeasonalUIConfig.ENABLED)
                 Dependencies.CacheAs(osuLogo = new OsuLogoChristmas { Alpha = 0 });
             else

@@ -42,6 +42,9 @@ namespace osu.Game.Screens.Select
         [Resolved]
         private ISkinSource skin { get; set; } = null!;
 
+        [Resolved(CanBeNull = true)]
+        private StableDefaultSkinTextures? stableDefaults { get; set; }
+
         [Resolved]
         private SongSelectPieceRegistry registry { get; set; } = null!;
 
@@ -83,7 +86,7 @@ namespace osu.Game.Screens.Select
         {
             art.Clear();
 
-            var top = skin.GetTexture("songselect-top");
+            var top = StableSkinTextures.Get(skin, stableDefaults, "songselect-top");
 
             if (top == null)
             {
@@ -116,8 +119,8 @@ namespace osu.Game.Screens.Select
             }
 
             // Stable draws selection-mode from its bottom left at 224 from the left, and the mode icon centred on it.
-            bool panel = addTopPart(skin.GetTexture("selection-mode"), new Vector2(224, stable_height), Anchor.BottomLeft);
-            addTopPart(skin.GetTexture("mode-osu-small"), new Vector2(268, 713), Anchor.Centre);
+            bool panel = addTopPart(StableSkinTextures.Get(skin, stableDefaults, "selection-mode"), new Vector2(224, stable_height), Anchor.BottomLeft);
+            addTopPart(StableSkinTextures.Get(skin, stableDefaults, "mode-osu-small"), new Vector2(268, 713), Anchor.Centre);
 
             if (ReportsSkinPanel)
                 registry.StableSkinPanel.Value = panel;

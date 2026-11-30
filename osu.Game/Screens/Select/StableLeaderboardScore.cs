@@ -35,6 +35,9 @@ namespace osu.Game.Screens.Select
         [Resolved]
         private ISkinSource skin { get; set; } = null!;
 
+        [Resolved(CanBeNull = true)]
+        private StableDefaultSkinTextures? stableDefaults { get; set; }
+
         [Resolved]
         private ScoreManager scoreManager { get; set; } = null!;
 
@@ -154,7 +157,7 @@ namespace osu.Game.Screens.Select
         private void onSkinChanged()
         {
             // Stable's scoreboards use the skin's menu-button-background, tinted dark, fitted to the row's height.
-            var button = skin.GetTexture("menu-button-background");
+            var button = StableSkinTextures.Get(skin, stableDefaults, "menu-button-background");
 
             background.Child = button != null
                 ? new Sprite
@@ -168,7 +171,7 @@ namespace osu.Game.Screens.Select
                 }
                 : new Box { RelativeSizeAxes = Axes.Both };
 
-            var texture = skin.GetTexture($"ranking-{score.Rank}-small");
+            var texture = StableSkinTextures.Get(skin, stableDefaults, $"ranking-{score.Rank}-small");
 
             gradeContainer.Child = texture != null
                 ? new Sprite

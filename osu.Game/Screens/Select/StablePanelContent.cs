@@ -201,6 +201,9 @@ namespace osu.Game.Screens.Select
         [Resolved]
         private ISkinSource skin { get; set; } = null!;
 
+        [Resolved(CanBeNull = true)]
+        private StableDefaultSkinTextures? stableDefaults { get; set; }
+
         private Texture? starTexture;
         private Color4 activeText = Color4.Black;
         private Color4 inactiveText = Color4.White;
@@ -284,7 +287,7 @@ namespace osu.Game.Screens.Select
 
         private void onSkinChanged()
         {
-            var cardTexture = skin.GetTexture("menu-button-background");
+            var cardTexture = StableSkinTextures.Get(skin, stableDefaults, "menu-button-background");
 
             var (drawn, offset, actual) = cardTexture != null
                 ? cardSize(new Vector2(cardTexture.Width, cardTexture.Height), cardTexture.ScaleAdjust)
@@ -325,7 +328,7 @@ namespace osu.Game.Screens.Select
                 };
             }
 
-            starTexture = skin.GetTexture("star");
+            starTexture = StableSkinTextures.Get(skin, stableDefaults, "star");
 
             activeText = skinColour("SongSelectActiveText") ?? Color4.Black;
             inactiveText = skinColour("SongSelectInactiveText") ?? Color4.White;
