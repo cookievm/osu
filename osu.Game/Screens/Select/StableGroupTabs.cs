@@ -32,10 +32,10 @@ namespace osu.Game.Screens.Select
         /// <summary>
         /// From one tab to the next.
         /// </summary>
-        private const float step = 118.4f;
+        private const float step = 119.5f;
 
         /// <summary>
-        /// How wide the tabs are drawn, against the picture's width. The selected tab is drawn at full width, over its neighbours.
+        /// How wide the tabs are drawn, against the picture's width.
         /// </summary>
         private const float inactive_width = 0.86f;
 
@@ -151,10 +151,11 @@ namespace osu.Game.Screens.Select
 
             private void updateWidth()
             {
-                Width = active ? fullWidth : fullWidth * inactive_width;
+                // (ilo, 2026-11-30) The selected tab stays as wide as the others, so it doesn't cover its neighbour.
+                Width = fullWidth * inactive_width;
 
-                // Stable's text sits a little right of the middle on the narrower tabs.
-                text.X = active ? -3 : 7;
+                // Stable's text sits a little right of the middle.
+                text.X = 7;
             }
 
             public Tab(string label)

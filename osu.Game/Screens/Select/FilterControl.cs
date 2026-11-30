@@ -280,7 +280,7 @@ namespace osu.Game.Screens.Select
                 {
                     Anchor = Anchor.TopRight,
                     Origin = Anchor.TopLeft,
-                    Position = new Vector2(-317.6f, StableFont.SEARCH_BASELINE - StableFont.SEARCH_SIZE * 0.78f),
+                    Position = new Vector2(-348, StableFont.SEARCH_BASELINE - StableFont.SEARCH_SIZE * 0.78f),
                     AutoSizeAxes = Axes.Both,
                     Direction = FillDirection.Horizontal,
                     Spacing = new Vector2(6, 0),
@@ -314,7 +314,7 @@ namespace osu.Game.Screens.Select
                 {
                     Anchor = Anchor.TopRight,
                     Origin = Anchor.TopRight,
-                    Position = new Vector2(-285, 29.3f),
+                    Position = new Vector2(-285, 25.6f),
                     Width = 191,
                     MirrorItemsOf = groupDropdown,
                     TextFor = g => g.Value == GroupMode.None ? "No Grouping" : LocalisableString.Interpolate($"By {g.Text}"),
@@ -324,7 +324,7 @@ namespace osu.Game.Screens.Select
                 {
                     Anchor = Anchor.TopRight,
                     Origin = Anchor.TopRight,
-                    Position = new Vector2(-15, 29.3f),
+                    Position = new Vector2(-15, 25.6f),
                     Width = 191,
                     MirrorItemsOf = sortDropdown,
                     TextFor = s => LocalisableString.Interpolate($"By {s.GetLocalisableDescription()}"),
@@ -421,7 +421,7 @@ namespace osu.Game.Screens.Select
             stableCollectionDropdown.HeaderHidden = panel;
             stableCollectionDropdown.Alpha = panel ? 1 : 0;
             stableSearchWord.Alpha = panel ? 0 : 1;
-            stableSearchLabel.X = panel ? -277 : -317.6f;
+            stableSearchLabel.X = panel ? -277 : -348;
             stableSkinButtons.Alpha = panel ? 1 : 0;
             stableDefaultParts.Alpha = panel ? 0 : 1;
         }
