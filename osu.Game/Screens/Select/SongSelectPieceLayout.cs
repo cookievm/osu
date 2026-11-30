@@ -437,11 +437,23 @@ namespace osu.Game.Screens.Select
         {
             if (piece?.Layout == this)
             {
-                piece.Layout = null;
-                ResetPieceStyle();
+                // (2026-11-30) Disposal runs on a background thread; the piece and the parts that follow the registry must change on the update thread.
+                var disposedPiece = piece;
+                bool resetRecolour = !recolourIsDefault;
+                var zones = resetRecolour ? RecolourZones(disposedPiece, true).ToList() : null;
 
-                if (!recolourIsDefault)
-                    OilyRecolour.Apply(piece, RecolourZones(piece, true).ToList());
+                disposedPiece.RunOnUpdateThread(() =>
+                {
+                    if (disposedPiece.Layout != null)
+                        return;
+
+                    ResetPieceStyle();
+
+                    if (zones != null)
+                        OilyRecolour.Apply(disposedPiece, zones);
+                });
+
+                piece.Layout = null;
             }
 
             base.Dispose(isDisposing);

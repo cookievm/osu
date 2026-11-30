@@ -439,11 +439,13 @@ namespace osu.Game.Screens.Select
                             Font = StableFont.Get(StableFont.GROUP_LABEL_SIZE, light: true),
                             Colour = new Color4(166, 200, 133, 255),
                         },
-                        stableGroupTabs = new StableGroupTabs
-                        {
-                            Selected = setGroup,
-                        },
                     },
+                },
+                // Clickable even when hidden: skins that paint their own top right (like Snowy Circles) paint their tabs where stable's are.
+                stableGroupTabs = new StableGroupTabs
+                {
+                    AlwaysPresent = true,
+                    Selected = setGroup,
                 },
                 // Buttons that only exist in a skin's own top right picture (like WhiteCat's): see updateStableSkinPanel.
                 stableSkinButtons = new Container
@@ -543,6 +545,7 @@ namespace osu.Game.Screens.Select
             stableSearchLabel.X = panel ? -277 : -348;
             stableSkinButtons.Alpha = panel ? 1 : 0;
             stableDefaultParts.Alpha = panel ? 0 : 1;
+            stableGroupTabs.Alpha = panel ? 0 : 1;
             updateStableMatches();
             stableSearchBackground.Alpha = panel ? 0 : search_box_alpha;
         }

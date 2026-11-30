@@ -115,6 +115,11 @@ namespace osu.Game.Screens.Select
         public readonly SongSelectPiece Piece;
 
         /// <summary>
+        /// oily: runs <paramref name="action"/> on the update thread (layouts are disposed on a background thread).
+        /// </summary>
+        public void RunOnUpdateThread(Action action) => Schedule(action);
+
+        /// <summary>
         /// The skin component currently controlling this piece, if any.
         /// </summary>
         public SongSelectPieceLayout? Layout { get; set; }
