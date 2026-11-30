@@ -168,7 +168,7 @@ namespace osu.Game.Screens.Select
                     {
                         Anchor = Anchor.TopCentre,
                         Origin = Anchor.TopCentre,
-                        Baseline = 16,
+                        Baseline = 14.5f,
                         Text = label,
                         Font = StableFont.Get(StableFont.TAB_SIZE, bold: true),
                     },
