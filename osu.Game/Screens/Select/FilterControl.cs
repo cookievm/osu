@@ -9,6 +9,8 @@ using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Extensions;
 using osu.Framework.Graphics;
+using osu.Framework.Extensions.Color4Extensions;
+using osu.Framework.Graphics.Colour;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Input;
@@ -278,14 +280,30 @@ namespace osu.Game.Screens.Select
             StableControls.Children = new Drawable[]
             {
                 // (ilo, 2026-11-30) Stable's dark panel under the blue line, behind the search text (measured from stable's default skin).
-                stableSearchBackground = new Box
+                stableSearchBackground = new Container
                 {
                     Anchor = Anchor.TopRight,
                     Origin = Anchor.TopRight,
                     Y = 81.1f,
-                    Size = new Vector2(488, 31),
-                    Colour = Color4.Black,
-                    Alpha = 0.85f,
+                    Size = new Vector2(494.4f, 28.2f),
+                    Alpha = 0.57f,
+                    Children = new Drawable[]
+                    {
+                        // Its left edge fades in, like stable's.
+                        new Box
+                        {
+                            RelativeSizeAxes = Axes.Y,
+                            Width = 6.4f,
+                            Colour = ColourInfo.GradientHorizontal(Color4.Black.Opacity(0), Color4.Black),
+                        },
+                        new Box
+                        {
+                            RelativeSizeAxes = Axes.Both,
+                            X = 6.4f,
+                            Width = 1,
+                            Colour = Color4.Black,
+                        },
+                    },
                 },
                 stableSearchLabel = new FillFlowContainer
                 {
@@ -407,7 +425,7 @@ namespace osu.Game.Screens.Select
         private Drawable stableSearchWord = null!;
         private Container stableSkinButtons = null!;
         private Container stableDefaultParts = null!;
-        private Box stableSearchBackground = null!;
+        private Container stableSearchBackground = null!;
         private StableGroupTabs stableGroupTabs = null!;
 
         [Resolved(CanBeNull = true)]
@@ -436,7 +454,7 @@ namespace osu.Game.Screens.Select
             stableSearchLabel.X = panel ? -277 : -348;
             stableSkinButtons.Alpha = panel ? 1 : 0;
             stableDefaultParts.Alpha = panel ? 0 : 1;
-            stableSearchBackground.Alpha = panel ? 0 : 0.85f;
+            stableSearchBackground.Alpha = panel ? 0 : 0.57f;
         }
         private StableDropdown<GroupModeDropdownItem> stableGroupDropdown = null!;
         private StableDropdown<SortMode> stableSortDropdown = null!;
