@@ -154,8 +154,6 @@ namespace osu.Game.Screens.Select
                 // (ilo, 2026-11-30) The selected tab stays as wide as the others, so it doesn't cover its neighbour.
                 Width = fullWidth * inactive_width;
 
-                // Stable's text sits a little right of the middle.
-                text.X = 7;
             }
 
             public Tab(string label)
