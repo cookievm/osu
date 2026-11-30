@@ -323,13 +323,19 @@ namespace osu.Game.Screens.Select
                                 },
                             },
                         },
-                        new Box
+                        // The bottom fade starts after the left fade, so it doesn't poke out at the bottom left corner.
+                        new Container
                         {
                             Anchor = Anchor.BottomLeft,
                             Origin = Anchor.BottomLeft,
                             RelativeSizeAxes = Axes.X,
                             Height = search_box_fade_bottom,
-                            Colour = ColourInfo.GradientVertical(Color4.White, Color4.White.Opacity(0)),
+                            Padding = new MarginPadding { Left = search_box_fade_left },
+                            Child = new Box
+                            {
+                                RelativeSizeAxes = Axes.Both,
+                                Colour = ColourInfo.GradientVertical(Color4.White, Color4.White.Opacity(0)),
+                            },
                         },
                     },
                 },
