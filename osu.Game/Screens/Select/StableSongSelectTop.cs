@@ -225,6 +225,21 @@ namespace osu.Game.Screens.Select
 
         private bool shown => bar.Alpha > 0;
 
+        /// <summary>
+        /// (ilo, 2026-11-30) Only the bar itself, down to stable's blue line on the right, stops clicks. Skins like Snowy Circles paint pictures
+        /// that reach much further down, and those must not block the cards.
+        /// </summary>
+        private const float blocking_height = 82;
+
+        public override bool ReceivePositionalInputAt(Vector2 screenSpacePos)
+        {
+            if (!base.ReceivePositionalInputAt(screenSpacePos))
+                return false;
+
+            float scale = bar.ScreenHeight is float h && h > 0 ? h / 768 : 1;
+            return ToLocalSpace(screenSpacePos).Y < Math.Min(bar.Height, blocking_height * scale);
+        }
+
         protected override bool OnHover(HoverEvent e) => shown;
 
         protected override bool OnMouseDown(MouseDownEvent e) => shown;
