@@ -23,12 +23,12 @@ namespace osu.Game.Screens.Select
         public const float COUNTS_SIZE = 14.2f;
         public const float DIFFICULTY_SIZE = 9.8f;
         public const float RANKING_SIZE = 18;
-        public const float DROPDOWN_SIZE = 17;
+        public const float DROPDOWN_SIZE = 22;
         public const float SEARCH_SIZE = 16;
 
         // oily (ilo, 2026-11-30): measured from stable's default skin at 2560x1440.
-        public const float TAB_SIZE = 13;
-        public const float GROUP_LABEL_SIZE = 28;
+        public const float TAB_SIZE = 15.5f;
+        public const float GROUP_LABEL_SIZE = 34;
         public const float GROUP_LABEL_BASELINE = 51;
         public const float NO_RECORDS_SIZE = 26;
 

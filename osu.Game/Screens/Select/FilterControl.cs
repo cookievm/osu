@@ -280,7 +280,7 @@ namespace osu.Game.Screens.Select
                 {
                     Anchor = Anchor.TopRight,
                     Origin = Anchor.TopLeft,
-                    Position = new Vector2(-348, StableFont.SEARCH_BASELINE - StableFont.SEARCH_SIZE * 0.78f),
+                    Position = new Vector2(-317.6f, StableFont.SEARCH_BASELINE - StableFont.SEARCH_SIZE * 0.78f),
                     AutoSizeAxes = Axes.Both,
                     Direction = FillDirection.Horizontal,
                     Spacing = new Vector2(6, 0),
@@ -289,6 +289,7 @@ namespace osu.Game.Screens.Select
                         stableSearchWord = new OsuSpriteText
                         {
                             Text = "Search:",
+                            Colour = new Color4(171, 252, 47, 255),
                             Font = StableFont.Get(StableFont.SEARCH_SIZE, bold: true),
                             Shadow = false,
                         },
@@ -420,7 +421,7 @@ namespace osu.Game.Screens.Select
             stableCollectionDropdown.HeaderHidden = panel;
             stableCollectionDropdown.Alpha = panel ? 1 : 0;
             stableSearchWord.Alpha = panel ? 0 : 1;
-            stableSearchLabel.X = panel ? -277 : -348;
+            stableSearchLabel.X = panel ? -277 : -317.6f;
             stableSkinButtons.Alpha = panel ? 1 : 0;
             stableDefaultParts.Alpha = panel ? 0 : 1;
         }

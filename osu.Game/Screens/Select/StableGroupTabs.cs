@@ -27,12 +27,17 @@ namespace osu.Game.Screens.Select
         /// <summary>
         /// Where the first tab's picture starts, from the screen's right edge.
         /// </summary>
-        private const float first_left = -640.3f;
+        private const float first_left = -629.3f;
 
         /// <summary>
         /// From one tab to the next.
         /// </summary>
         private const float step = 118.4f;
+
+        /// <summary>
+        /// How wide the tabs are drawn, against the picture's width. The selected tab is drawn at full width, over its neighbours.
+        /// </summary>
+        private const float inactive_width = 0.86f;
 
         /// <summary>
         /// The bottom of the tab pictures, on the blue line.
@@ -106,7 +111,13 @@ namespace osu.Game.Screens.Select
         private void updateSelected()
         {
             for (int i = 0; i < tabs.Length; i++)
-                tabDrawables[i].Active = tabs[i].mode == Current.Value;
+            {
+                bool active = tabs[i].mode == Current.Value;
+                tabDrawables[i].Active = active;
+
+                // Later tabs over earlier ones, and the selected one over all of them.
+                ChangeInternalChildDepth(tabDrawables[i], active ? -100 : -i);
+            }
         }
 
         protected override void Dispose(bool isDisposing)
@@ -119,12 +130,13 @@ namespace osu.Game.Screens.Select
 
         private partial class Tab : OsuClickableContainer
         {
-            private static readonly Color4 inactive_colour = new Color4(230, 22, 64, 255);
+            private static readonly Color4 inactive_colour = new Color4(220, 21, 61, 255);
 
             private readonly Container background;
             private readonly StableBaselineText text;
 
             private bool active;
+            private float fullWidth = 143;
 
             public bool Active
             {
@@ -133,7 +145,16 @@ namespace osu.Game.Screens.Select
                     active = value;
                     background.Colour = active ? Color4.White : inactive_colour;
                     text.Colour = active ? Color4.Black : Color4.White;
+                    updateWidth();
                 }
+            }
+
+            private void updateWidth()
+            {
+                Width = active ? fullWidth : fullWidth * inactive_width;
+
+                // Stable's text sits a little right of the middle on the narrower tabs.
+                text.X = active ? -3 : 7;
             }
 
             public Tab(string label)
@@ -148,7 +169,6 @@ namespace osu.Game.Screens.Select
                     {
                         Anchor = Anchor.TopCentre,
                         Origin = Anchor.TopCentre,
-                        X = 8.5f,
                         Baseline = 16,
                         Text = label,
                         Font = StableFont.Get(StableFont.TAB_SIZE, bold: true),
@@ -162,7 +182,8 @@ namespace osu.Game.Screens.Select
             {
                 if (texture != null)
                 {
-                    Size = new Vector2(texture.DisplayWidth, texture.DisplayHeight);
+                    fullWidth = texture.DisplayWidth;
+                    Height = texture.DisplayHeight;
                     background.Child = new Sprite
                     {
                         RelativeSizeAxes = Axes.Both,
@@ -172,7 +193,8 @@ namespace osu.Game.Screens.Select
                 else
                 {
                     // Without a picture: the visible part of stable's default tab.
-                    Size = new Vector2(143, 24);
+                    fullWidth = 143;
+                    Height = 24;
                     background.Child = new Container
                     {
                         RelativeSizeAxes = Axes.Both,
@@ -186,6 +208,8 @@ namespace osu.Game.Screens.Select
                         },
                     };
                 }
+
+                updateWidth();
             }
         }
     }
