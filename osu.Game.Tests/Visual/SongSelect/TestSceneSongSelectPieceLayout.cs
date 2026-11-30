@@ -22,6 +22,7 @@ using osu.Game.Screens.Select;
 using osu.Game.Skinning;
 using osuTK;
 using osuTK.Graphics;
+using osuTK.Input;
 
 namespace osu.Game.Tests.Visual.SongSelect
 {
@@ -345,6 +346,24 @@ namespace osu.Game.Tests.Visual.SongSelect
 
             AddStep("lazer menu ui", () => Config.SetValue(OsuSetting.OilyMenuUi, OilyMenuUi.Lazer));
             AddUntilStep("filter in lazer look", () => !SongSelect.ChildrenOfType<FilterControl>().Single().StableLook);
+        }
+
+        [Test]
+        public void TestStableGroupTabs()
+        {
+            AddStep("stable menu ui", () => Config.SetValue(OsuSetting.OilyMenuUi, OilyMenuUi.Stable));
+            AddUntilStep("tabs shown", () => SongSelect.ChildrenOfType<StableGroupTabs>().Single().IsPresent);
+            AddAssert("no collection box", () => !SongSelect.ChildrenOfType<StableDropdown<osu.Game.Collections.CollectionFilterMenuItem>>().Single().IsPresent);
+
+            AddStep("click By Artist", () =>
+            {
+                var tab = SongSelect.ChildrenOfType<StableGroupTabs>().Single().ChildrenOfType<OsuSpriteText>().Single(t => t.Text.ToString() == "By Artist");
+                InputManager.MoveMouseTo(tab);
+                InputManager.Click(MouseButton.Left);
+            });
+            AddUntilStep("grouped by artist", () => SongSelect.ChildrenOfType<StableGroupTabs>().Single().Current.Value == GroupMode.Artist);
+
+            AddStep("lazer menu ui", () => Config.SetValue(OsuSetting.OilyMenuUi, OilyMenuUi.Lazer));
         }
 
         [Test]

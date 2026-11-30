@@ -280,7 +280,7 @@ namespace osu.Game.Screens.Select
                 {
                     Anchor = Anchor.TopRight,
                     Origin = Anchor.TopLeft,
-                    Position = new Vector2(-359, StableFont.SEARCH_BASELINE - StableFont.SEARCH_SIZE * 0.78f),
+                    Position = new Vector2(-348, StableFont.SEARCH_BASELINE - StableFont.SEARCH_SIZE * 0.78f),
                     AutoSizeAxes = Axes.Both,
                     Direction = FillDirection.Horizontal,
                     Spacing = new Vector2(6, 0),
@@ -329,6 +329,36 @@ namespace osu.Game.Screens.Select
                     TextFor = s => LocalisableString.Interpolate($"By {s.GetLocalisableDescription()}"),
                     AccentColour = new Color4(145, 175, 115, 255),
                 },
+                // Stable's "Group" and "Sort" words and its group tabs, when the skin doesn't paint its own top right.
+                stableDefaultParts = new Container
+                {
+                    RelativeSizeAxes = Axes.Both,
+                    Children = new Drawable[]
+                    {
+                        new StableBaselineText
+                        {
+                            Anchor = Anchor.TopRight,
+                            X = -563.2f,
+                            Baseline = StableFont.GROUP_LABEL_BASELINE,
+                            Text = "Group",
+                            Font = StableFont.Get(StableFont.GROUP_LABEL_SIZE, light: true),
+                            Colour = new Color4(141, 188, 222, 255),
+                        },
+                        new StableBaselineText
+                        {
+                            Anchor = Anchor.TopRight,
+                            X = -264.5f,
+                            Baseline = StableFont.GROUP_LABEL_BASELINE,
+                            Text = "Sort",
+                            Font = StableFont.Get(StableFont.GROUP_LABEL_SIZE, light: true),
+                            Colour = new Color4(166, 200, 133, 255),
+                        },
+                        stableGroupTabs = new StableGroupTabs
+                        {
+                            Selected = setGroup,
+                        },
+                    },
+                },
                 // Buttons that only exist in a skin's own top right picture (like WhiteCat's): see updateStableSkinPanel.
                 stableSkinButtons = new Container
                 {
@@ -346,6 +376,7 @@ namespace osu.Game.Screens.Select
             stableGroupDropdown.Current.BindTo(groupDropdown.Current);
             stableSortDropdown.Current.BindTo(sortDropdown.Current);
             stableCollectionDropdown.Current.BindTo(collectionDropdown.Current);
+            groupDropdown.Current.BindValueChanged(g => stableGroupTabs.Current.Value = g.NewValue?.Value ?? GroupMode.None, true);
 
             localUser = api.LocalUser.GetBoundCopy();
             localUserFavouriteBeatmapSets.BindTo(api.LocalUserState.FavouriteBeatmapSets);
@@ -363,6 +394,8 @@ namespace osu.Game.Screens.Select
         private GridContainer lazerSortRow = null!;
         private Drawable stableSearchWord = null!;
         private Container stableSkinButtons = null!;
+        private Container stableDefaultParts = null!;
+        private StableGroupTabs stableGroupTabs = null!;
 
         [Resolved(CanBeNull = true)]
         private SongSelectPieceRegistry? pieceRegistry { get; set; }
@@ -383,10 +416,13 @@ namespace osu.Game.Screens.Select
         /// </summary>
         private void updateStableSkinPanel(bool panel)
         {
+            // Stable has no collection box: its default top bar picks collections with the "Collections" tab.
             stableCollectionDropdown.HeaderHidden = panel;
+            stableCollectionDropdown.Alpha = panel ? 1 : 0;
             stableSearchWord.Alpha = panel ? 0 : 1;
-            stableSearchLabel.X = panel ? -277 : -359;
+            stableSearchLabel.X = panel ? -277 : -348;
             stableSkinButtons.Alpha = panel ? 1 : 0;
+            stableDefaultParts.Alpha = panel ? 0 : 1;
         }
         private StableDropdown<GroupModeDropdownItem> stableGroupDropdown = null!;
         private StableDropdown<SortMode> stableSortDropdown = null!;
