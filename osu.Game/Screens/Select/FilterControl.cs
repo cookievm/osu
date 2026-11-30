@@ -10,6 +10,7 @@ using osu.Framework.Bindables;
 using osu.Framework.Extensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
+using osu.Framework.Graphics.Shapes;
 using osu.Framework.Input;
 using osu.Framework.Input.Events;
 using osu.Framework.Localisation;
@@ -276,6 +277,16 @@ namespace osu.Game.Screens.Select
             // (measured from stable at 768 high, from the screen's right edge). Song select shows them in front of the cards.
             StableControls.Children = new Drawable[]
             {
+                // (ilo, 2026-11-30) Stable's dark panel under the blue line, behind the search text (measured from stable's default skin).
+                stableSearchBackground = new Box
+                {
+                    Anchor = Anchor.TopRight,
+                    Origin = Anchor.TopRight,
+                    Y = 81.1f,
+                    Size = new Vector2(488, 31),
+                    Colour = Color4.Black,
+                    Alpha = 0.85f,
+                },
                 stableSearchLabel = new FillFlowContainer
                 {
                     Anchor = Anchor.TopRight,
@@ -396,6 +407,7 @@ namespace osu.Game.Screens.Select
         private Drawable stableSearchWord = null!;
         private Container stableSkinButtons = null!;
         private Container stableDefaultParts = null!;
+        private Box stableSearchBackground = null!;
         private StableGroupTabs stableGroupTabs = null!;
 
         [Resolved(CanBeNull = true)]
@@ -424,6 +436,7 @@ namespace osu.Game.Screens.Select
             stableSearchLabel.X = panel ? -277 : -348;
             stableSkinButtons.Alpha = panel ? 1 : 0;
             stableDefaultParts.Alpha = panel ? 0 : 1;
+            stableSearchBackground.Alpha = panel ? 0 : 0.85f;
         }
         private StableDropdown<GroupModeDropdownItem> stableGroupDropdown = null!;
         private StableDropdown<SortMode> stableSortDropdown = null!;
